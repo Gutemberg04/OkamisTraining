@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Orientações de suplementação em função do objetivo de treino." />
+  <meta name="author" content="Josué Gutemberg" />
+  <meta name="theme-color" content="#061a3a" />
+  <meta name="color-scheme" content="dark" />
+  <title>Suplementações — JG Performance</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <main class="container" aria-labelledby="mainTitle">
+      <section class="panel" aria-labelledby="mainTitle">
+        <header>
+          <h1 id="mainTitle">Suplementações</h1>
+          <p>Selecione seu objetivo para ver as indicações de suplementação ao longo do dia.</p>
+        </header>
+
+        <form id="formSuplementacoes" aria-describedby="resultadoSuplementacao">
+          <fieldset class="campo campo-radio" aria-required="true">
+            <legend class="group-label">Biotipo desejado</legend>
+            <label>
+              <input type="radio" name="foco" value="emagrecimento" checked>
+              Emagrecimento
+            </label>
+            <label>
+              <input type="radio" name="foco" value="hipertrofia">
+              Hipertrofia
+            </label>
+            <label>
+              <input type="radio" name="foco" value="massa-muscular">
+              Ganho de massa muscular
+            </label>
+          </fieldset>
+
+          <div class="controls">
+            <button type="submit">Ver indicações</button>
+            <a class="secondary-link" href="index.html">Voltar</a>
+            <div class="flex-spacer" aria-hidden="true"></div>
+          </div>
+
+          <div id="previewSuplementacao" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <aside aria-labelledby="resultadoTituloSuplementacao">
+        <div class="card" role="region" aria-labelledby="resultadoTituloSuplementacao">
+          <span class="badge">Orientação suplementar</span>
+          <span class="title" id="resultadoTituloSuplementacao">Resultado</span>
+          <div id="resultadoSuplementacao" aria-live="polite" aria-atomic="false">Selecione seu foco para ver as indicações.</div>
+        </div>
+
+        <div class="credit-floating" role="contentinfo" aria-label="Créditos do autor">
+          <div class="credit-inner">
+            <span class="version">v1.0</span>
+            <span class="creator-name">Criador: <a href="https://instagram.com/gutemjo"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="Instagram de Josué Gutemberg (@gutemjo)">@gutemjo</a></span>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="suplementacoes.js" defer></script>
+</body>
+</html>

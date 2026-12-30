@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Página de dietas personalizadas em função do sexo e do foco." />
+  <meta name="author" content="Josué Gutemberg" />
+  <meta name="theme-color" content="#061a3a" />
+  <meta name="color-scheme" content="dark" />
+  <title>Dietas — JG Performance</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <main class="container" aria-labelledby="mainTitle">
+      <section class="panel" aria-labelledby="mainTitle">
+        <header>
+          <h1 id="mainTitle">Dietas</h1>
+          <p>Selecione seu sexo e o foco principal para receber uma recomendação de dieta alinhada ao seu objetivo.</p>
+        </header>
+
+        <form id="formDietas" aria-describedby="resultadoDieta">
+          <fieldset class="campo campo-radio" aria-required="true">
+            <legend class="group-label">Sexo biológico</legend>
+            <label>
+              <input type="radio" name="sexo" value="mulher" checked>
+              Feminino
+            </label>
+            <label>
+              <input type="radio" name="sexo" value="homem">
+              Masculino
+            </label>
+          </fieldset>
+
+          <fieldset class="campo campo-radio" aria-required="true">
+            <legend class="group-label">Foco estético</legend>
+            <label>
+              <input type="radio" name="foco" value="emagrecimento" checked>
+              Emagrecimento
+            </label>
+            <label>
+              <input type="radio" name="foco" value="hipertrofia">
+              Hipertrofia
+            </label>
+            <label>
+              <input type="radio" name="foco" value="massa muscular">
+              Ganho de massa muscular
+            </label>
+          </fieldset>
+
+          <div class="controls">
+            <button type="submit">Ver dieta</button>
+            <a class="secondary-link" href="index.html">Voltar</a>
+            <div class="flex-spacer" aria-hidden="true"></div>
+          </div>
+
+          <div id="previewDieta" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <aside aria-labelledby="resultadoTituloDieta">
+        <div class="card" role="region" aria-labelledby="resultadoTituloDieta">
+          <span class="badge">Orientação nutricional</span>
+          <span class="title" id="resultadoTituloDieta">Resultado</span>
+          <div id="resultadoDieta" aria-live="polite" aria-atomic="false">Selecione seu sexo e foco para ver a sugestão.</div>
+        </div>
+
+        <div class="credit-floating" role="contentinfo" aria-label="Créditos do autor">
+          <div class="credit-inner">
+            <span class="version">v1.0</span>
+            <span class="creator-name">Criador: <a href="https://instagram.com/gutemjo"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="Instagram de Josué Gutemberg (@gutemjo)">@gutemjo</a></span>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const formDietas = document.getElementById('formDietas');
+    const resultadoDieta = document.getElementById('resultadoDieta');
+    const previewDieta = document.getElementById('previewDieta');
+
+    const dietas = {
+      mulher: {
+        emagrecimento: {
+          title: 'Dieta para emagrecimento — Mulher',
+          descricao: 'Foco em déficit calórico, maior saciedade e controle de compulsões.',
+          itens: [
+            '3 principais refeições + 1 lanche de apoio.',
+            'Priorize proteína em todas as refeições: ovos, peixe, frango, iogurte e cottage.',
+            'Aumente fibras: vegetais, frutas, leguminosas e grãos integrais.',
+            'Evite ultraprocessados e bebidas açucaradas.',
+            'Hidratação: água ao longo do dia e pouca bebida alcoólica.'
+          ]
+        },
+        hipertrofia: {
+          title: 'Dieta para hipertrofia — Mulher',
+          descricao: 'Foco em calorias suficientes para crescimento muscular sem excesso.',
+          itens: [
+            '5 a 6 refeições diárias com distribuição de carboidratos e proteína.',
+            'Ingestão de proteína por refeição: 25 a 35g em média.',
+            'Carboidratos de qualidade antes e após treino.',
+            'Gorduras saudáveis em quantidade moderada.',
+            'Ajuste calorias conforme evolução de peso e performance.'
+          ]
+        },
+        'massa muscular': {
+          title: 'Dieta para ganho de massa muscular — Mulher',
+          descricao: 'Melhor aproveitamento calórico para massa magra com consistência e recuperação.',
+          itens: [
+            'Superávit moderado, sem exagerar na energia.',
+            'Carboidratos estratégicos em torno do treino.',
+            'Proteína em todas as refeições para síntese muscular.',
+            'Hidratação e sono também influenciam diretamente no ganho muscular.',
+            'Acrescente 200 a 300 kcal diárias conforme resposta corporal.'
+          ]
+        }
+      },
+      homem: {
+        emagrecimento: {
+          title: 'Dieta para emagrecimento — Homem',
+          descricao: 'Déficit calórico bem controlado para perda de gordura com preservação de massa.',
+          itens: [
+            'Refeições com alto volume e baixo valor calórico.',
+            'Proteína em cada refeição para manutenção muscular.',
+            'Carboidratos focados no treino e menos em horários improdutivos.',
+            'Evite excessos de sal, frituras e lanches processados.',
+            'Priorize sono e disciplina para melhor resultado.'
+          ]
+        },
+        hipertrofia: {
+          title: 'Dieta para hipertrofia — Homem',
+          descricao: 'Estrutura calórica que favorece crescimento muscular com bom desempenho.',
+          itens: [
+            'Carboidratos para sustentar treino intenso.',
+            'Proteína suficiente em toda a rotina para recuperação muscular.',
+            'Calorias em leve excedente se a performance e o peso estiverem estáveis.',
+            'Gorduras boas para função hormonal e saúde.',
+            'Ajuste de calorias conforme ganho de massa e evolução do volume.'
+          ]
+        },
+        'massa muscular': {
+          title: 'Dieta para ganho de massa muscular — Homem',
+          descricao: 'Planejamento focado em volume, recuperação e ingestão adequada de energia.',
+          itens: [
+            'Café da manhã reforçado com qualidade nutricional.',
+            'Refeições consistentes com proteínas e carboidratos.',
+            'Suplementação opcional se for compatível com sua rotina.',
+            'Controle do excesso calórico para evitar gordura desnecessária.',
+            'Avaliação semanal de peso, performance e biorritmo.'
+          ]
+        }
+      }
+    };
+
+    function getSelectedSexo() {
+      const radio = document.querySelector('input[name="sexo"]:checked');
+      return radio ? radio.value : 'mulher';
+    }
+
+    function getSelectedFoco() {
+      const radio = document.querySelector('input[name="foco"]:checked');
+      return radio ? radio.value : 'emagrecimento';
+    }
+
+    function renderDieta() {
+      const sexo = getSelectedSexo();
+      const foco = getSelectedFoco();
+      const plano = dietas[sexo]?.[foco];
+
+      if (!plano) {
+        resultadoDieta.textContent = 'Plano nutricional indisponível no momento.';
+        return;
+      }
+
+      resultadoDieta.innerHTML = '';
+
+      const title = document.createElement('strong');
+      title.textContent = plano.title;
+      title.style.display = 'block';
+      title.style.marginBottom = '10px';
+      title.style.color = 'var(--accent-2)';
+      resultadoDieta.appendChild(title);
+
+      const desc = document.createElement('p');
+      desc.textContent = plano.descricao;
+      desc.style.margin = '0 0 12px';
+      desc.style.color = 'var(--text-color)';
+      resultadoDieta.appendChild(desc);
+
+      const ul = document.createElement('ul');
+      ul.className = 'plan-list';
+
+      plano.itens.forEach((texto) => {
+        const li = document.createElement('li');
+        li.className = 'plan-item';
+        li.style.cursor = 'default';
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+        const exercise = document.createElement('div');
+        exercise.className = 'exercise';
+        exercise.textContent = texto;
+        meta.appendChild(exercise);
+        li.appendChild(meta);
+        ul.appendChild(li);
+      });
+
+      resultadoDieta.appendChild(ul);
+      previewDieta.textContent = `${sexo === 'mulher' ? 'Mulher' : 'Homem'} • ${foco}`;
+    }
+
+    formDietas.addEventListener('submit', (event) => {
+      event.preventDefault();
+      renderDieta();
+    });
+
+    document.querySelectorAll('input[name="sexo"], input[name="foco"]').forEach((input) => {
+      input.addEventListener('change', () => {
+        previewDieta.textContent = `${getSelectedSexo() === 'mulher' ? 'Mulher' : 'Homem'} • ${getSelectedFoco()}`;
+      });
+    });
+
+    renderDieta();
+  </script>
+</body>
+</html>

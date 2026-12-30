@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Página inicial da plataforma de treino, dietas e suplementação." />
+  <meta name="author" content="Josué Gutemberg" />
+  <meta name="theme-color" content="#061a3a" />
+  <meta name="color-scheme" content="dark" />
+  <title>JG Performance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #061a3a;
+      --bg-2: #0b2f63;
+      --bg-3: #123d88;
+      --panel: rgba(11, 24, 52, 0.72);
+      --panel-strong: rgba(14, 26, 54, 0.88);
+      --line: rgba(170, 214, 255, 0.17);
+      --text: #eaf4ff;
+      --muted: #b9d7ff;
+      --accent: #7ec8ff;
+      --accent-2: #dff4ff;
+      --shadow: 0 20px 50px rgba(1, 8, 22, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Manrope", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(126, 200, 255, 0.14), transparent 25%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 45%, var(--bg-3));
+      color: var(--text);
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .landing-shell {
+      width: min(1100px, 100%);
+      background: rgba(10, 20, 42, 0.48);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      padding: 32px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #7ec8ff, #2e5ed8);
+      color: #071428;
+      font-weight: 900;
+      box-shadow: 0 12px 25px rgba(67, 124, 255, 0.45);
+    }
+
+    .topbar-badge {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(126, 200, 255, 0.08);
+      border: 1px solid var(--line);
+      color: var(--accent-2);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 4.3rem);
+      line-height: 1.05;
+      letter-spacing: 0;
+      color: var(--accent-2);
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: 1.06rem;
+      line-height: 1.7;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 34px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 290px;
+      padding: 24px 22px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(18, 39, 80, 0.8), rgba(10, 19, 39, 0.8));
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 28px rgba(1, 7, 18, 0.28);
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(126, 200, 255, 0.35);
+      box-shadow: 0 18px 34px rgba(11, 26, 58, 0.4);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      height: 110px;
+      background: linear-gradient(135deg, rgba(126, 200, 255, 0.16), transparent 68%);
+      pointer-events: none;
+    }
+
+    .icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      background: rgba(126, 200, 255, 0.12);
+      border: 1px solid rgba(126, 200, 255, 0.18);
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card h2 {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 12px;
+      font-size: 1.9rem;
+      letter-spacing: -0.04em;
+      color: var(--accent-2);
+    }
+
+    .card p {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+
+    .cta {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #83bfff, #2f5ce1);
+      color: #071428;
+      text-decoration: none;
+      font-weight: 800;
+      box-shadow: 0 12px 22px rgba(47, 92, 225, 0.35);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 28px rgba(47, 92, 225, 0.45);
+    }
+
+    .cta.secondary {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      box-shadow: none;
+    }
+
+    @keyframes landingReveal {
+      from { opacity: 0; transform: translateY(24px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes landingDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(2%, 1%, 0) scale(1.04); }
+    }
+
+    body {
+      position: relative;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 14% 10%, rgba(126, 200, 255, .2), transparent 24%),
+        radial-gradient(circle at 88% 90%, rgba(47, 92, 225, .2), transparent 30%),
+        linear-gradient(135deg, #04152f 0%, var(--bg-1) 38%, var(--bg-2) 72%, var(--bg-3));
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -28px;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(180deg, rgba(2, 20, 70, .78), rgba(2, 20, 70, .34) 46%, rgba(2, 20, 70, .88)),
+        url('images/togurobg.png');
+      background-size: cover, contain;
+      background-position: center;
+      filter: blur(6px) grayscale(12%) saturate(84%) contrast(.98);
+      opacity: .6;
+      transform: scale(1.04);
+      animation: landingDrift 24s ease-in-out infinite;
+    }
+
+    .landing-shell {
+      position: relative;
+      overflow: hidden;
+      border-color: rgba(182, 221, 255, .28);
+      box-shadow: 0 30px 80px rgba(1, 8, 22, .58), inset 0 1px 0 rgba(255,255,255,.1);
+      animation: landingReveal .8s cubic-bezier(.2,.7,.2,1) both;
+    }
+
+    .landing-shell::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(120deg, rgba(255,255,255,.07), transparent 22%, transparent 76%, rgba(126,200,255,.06));
+    }
+
+    .topbar, .hero, .cards { position: relative; z-index: 1; }
+    .brand-mark { transition: transform .25s ease, box-shadow .25s ease; }
+    .brand:hover .brand-mark { transform: rotate(-5deg) scale(1.06); box-shadow: 0 16px 32px rgba(67, 124, 255, .58); }
+    .topbar-badge { background: rgba(126, 200, 255, .06); }
+    .eyebrow { box-shadow: 0 8px 24px rgba(47, 92, 225, .14); }
+    h1 { letter-spacing: 0; text-shadow: 0 10px 36px rgba(126, 200, 255, .18); }
+
+    .card {
+      border-color: rgba(182, 221, 255, .22);
+      box-shadow: 0 18px 38px rgba(1, 7, 18, .34), inset 0 1px 0 rgba(255,255,255,.08);
+      animation: landingReveal .7s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .card:nth-child(2) { animation-delay: .1s; }
+    .card:nth-child(3) { animation-delay: .2s; }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(120deg, rgba(255,255,255,.06), transparent 35%, rgba(126,200,255,.08));
+    }
+    .card:hover { transform: translateY(-7px); border-color: rgba(126, 200, 255, .45); }
+    .icon { transition: transform .28s ease, background .28s ease; }
+    .card:hover .icon { transform: translateY(-3px) rotate(-3deg); background: rgba(126, 200, 255, .2); }
+    .cta { overflow: hidden; transition: transform .22s ease, box-shadow .22s ease, filter .22s ease; }
+    .cta::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-110%);
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent);
+      transition: transform .5s ease;
+    }
+    .cta:hover { filter: brightness(1.06); }
+    .cta:hover::after { transform: translateX(110%); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    @media (max-width: 840px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .landing-shell {
+        padding: 24px 18px;
+      }
+    }
+
+    .cta:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="landing-shell">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-mark">JG</div>
+        <span>Performance</span>
+      </div>
+      <div class="topbar-badge">Treino · Dieta · Suplementação</div>
+    </div>
+
+    <header class="hero">
+      <h1>Transforme sua rotina com estratégia</h1>
+    </header>
+
+    <section class="cards" aria-label="Escolha do conteúdo principal">
+      <article class="card">
+        <div>
+          <div class="icon" aria-hidden="true">🏋️</div>
+          <h2>Guia de treino</h2>
+          <p>Planos personalizados por sexo, tipo de treino e dia da semana para acompanhar de forma prática.</p>
+        </div>
+        <a class="cta" href="guia-treino.html">Acessar</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="icon" aria-hidden="true">🥗</div>
+          <h2>Dietas</h2>
+          <p>Estratégias de alimentação para manter energia, melhorar performance e alcançar seus objetivos.</p>
+        </div>
+        <a class="cta" href="dietas.html">Acessar</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="icon" aria-hidden="true">💊</div>
+          <h2>Suplementações</h2>
+          <p>Orientações sobre uso inteligente de suplementos para potencializar treino e recuperação.</p>
+        </div>
+        <a class="cta" href="suplementacoes.html">Acessar</a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

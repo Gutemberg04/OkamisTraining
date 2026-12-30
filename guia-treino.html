@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Plataforma de treino personalizada — Academia, Calistenia ou Casa." />
+  <meta name="author" content="Josué Gutemberg" />
+  <meta name="theme-color" content="#023BE6" />
+  <meta name="color-scheme" content="dark" />
+
+  <title>Guia de Treino — JG</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <main class="container" aria-labelledby="mainTitle">
+      <section class="panel" aria-labelledby="mainTitle">
+        <header>
+          <h1 id="mainTitle">Guia de Treino</h1>
+        </header>
+
+        <form id="meuForm" aria-describedby="resultado">
+          <fieldset class="campo campo-radio choice-step is-open" aria-required="true">
+            <legend class="group-label">
+              <button class="choice-toggle" type="button" aria-expanded="true" aria-controls="sexoOptions">Sexo biológico</button>
+              <span class="choice-summary" aria-live="polite"></span>
+            </legend>
+            <div class="choice-options" id="sexoOptions">
+              <label>
+                <input type="radio" name="sexo" value="feminino" checked>
+                Feminino
+              </label>
+              <label>
+                <input type="radio" name="sexo" value="masculino">
+                Masculino
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="campo campo-radio choice-step" aria-required="true">
+            <legend class="group-label">
+              <button class="choice-toggle" type="button" aria-expanded="false" aria-controls="treinoOptions">Estilo de treino</button>
+              <span class="choice-summary" aria-live="polite"></span>
+            </legend>
+            <div class="choice-options" id="treinoOptions" inert>
+              <label>
+                <input type="radio" name="treino" value="academia" checked>
+                Academia
+              </label>
+              <label>
+                <input type="radio" name="treino" value="calistenia">
+                Calistenia
+              </label>
+              <label>
+                <input type="radio" name="treino" value="casa">
+                Casa (Halteres e Barras)
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="campo campo-radio choice-step" aria-required="true">
+            <legend class="group-label">
+              <button class="choice-toggle" type="button" aria-expanded="false" aria-controls="grupoMuscularOptions">Qual grupo muscular deseja treinar?</button>
+              <span class="choice-summary" aria-live="polite"></span>
+            </legend>
+            <div class="choice-options" id="grupoMuscularOptions" inert>
+              <label>
+                <input type="radio" name="grupoMuscular" value="padrao" checked>
+                Padrão (treino completo)
+              </label>
+              <label>
+                <input type="radio" name="grupoMuscular" value="peito">
+                Peito
+              </label>
+              <label>
+                <input type="radio" name="grupoMuscular" value="costas">
+                Costas
+              </label>
+              <label>
+                <input type="radio" name="grupoMuscular" value="ombros">
+                Ombros
+              </label>
+              <label>
+                <input type="radio" name="grupoMuscular" value="bracos">
+                Braços
+              </label>
+              <label>
+                <input type="radio" name="grupoMuscular" value="pernas">
+                Pernas
+              </label>
+              <label>
+                <input type="radio" name="grupoMuscular" value="gluteos">
+                Glúteos
+              </label>
+              <label>
+                <input type="radio" name="grupoMuscular" value="abdomen">
+                Abdômen
+              </label>
+              <label>
+                <input type="radio" name="grupoMuscular" value="panturrilhas">
+                Panturrilhas
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="campo campo-radio choice-step" aria-required="true">
+            <legend class="group-label">
+              <button class="choice-toggle" type="button" aria-expanded="false" aria-controls="diaOptions">Dia de treino</button>
+              <span class="choice-summary" aria-live="polite"></span>
+            </legend>
+            <div class="choice-options" id="diaOptions" inert>
+              <label>
+                <input type="radio" name="dia" value="segunda" checked>
+                Segunda
+              </label>
+              <label>
+                <input type="radio" name="dia" value="terca">
+                Terça
+              </label>
+              <label>
+                <input type="radio" name="dia" value="quarta">
+                Quarta
+              </label>
+              <label>
+                <input type="radio" name="dia" value="quinta">
+                Quinta
+              </label>
+              <label>
+                <input type="radio" name="dia" value="sexta">
+                Sexta
+              </label>
+              <label>
+                <input type="radio" name="dia" value="sabado">
+                Sábado
+              </label>
+              <label>
+                <input type="radio" name="dia" value="domingo">
+                Domingo
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="controls">
+            <button type="submit">Ver resultado</button>
+            <a class="secondary-link" href="index.html">Voltar</a>
+            <div class="flex-spacer" aria-hidden="true"></div>
+          </div>
+
+          <div id="preview" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <aside aria-labelledby="resultadoTitulo">
+        <div class="card" role="region" aria-labelledby="resultadoTitulo">
+          <span class="badge">Plano do dia</span>
+          <span class="title" id="resultadoTitulo">Resultados</span>
+          <div id="resultado" aria-live="polite" aria-atomic="false">Selecione as opções e clique em "Ver resultado".</div>
+        </div>
+
+        <section class="timer" aria-labelledby="timerTitle">
+          <div class="timer-heading">
+            <h2 id="timerTitle">Cronômetro de descanso</h2>
+            <span id="timerStatus" role="status">Pronto</span>
+          </div>
+          <div id="timerDisplay" class="timer-display" aria-live="polite">01:00</div>
+          <div class="timer-controls">
+            <button id="timerToggle" class="timer-button" type="button" aria-pressed="false">
+              <span aria-hidden="true">▶</span> Começar
+            </button>
+            <button id="timerReset" class="timer-reset" type="button">Reiniciar</button>
+          </div>
+          <p class="timer-guidance">Tente manter cerca de 1 minuto de descanso entre as séries.</p>
+        </section>
+      </aside>
+
+      <div class="credit-floating" role="contentinfo" aria-label="Créditos do autor">
+        <div class="credit-inner">
+          <span class="version">v1.0</span>
+          <span class="creator-name">Criador: <a href="https://instagram.com/gutemjo"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="Instagram de Josué Gutemberg (@gutemjo)">@gutemjo</a></span>
+          <p class="image-credit">Imagens: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener noreferrer">Free Exercise DB</a> (Unlicense)</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="exercise-image-map.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
